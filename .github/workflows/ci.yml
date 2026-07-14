@@ -1,0 +1,15 @@
+name: mes-m2 abort segfault
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap mes-m2 from the hex0 seed (stock + patched)
+        run: ./bootstrap.sh
+      - name: Demonstrate SIGSEGV bug and SIGABRT fix
+        run: ./repro.sh
